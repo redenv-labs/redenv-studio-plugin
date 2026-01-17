@@ -1,0 +1,101 @@
+{
+  "name": "@redenv/studio",
+  "version": "1.0.1",
+  "description": "The official visual management dashboard for Redenv. Manage encrypted secrets, environments, and access tokens with a modern web interface.",
+  "type": "module",
+  "private": false,
+  "author": {
+    "name": "PRAS",
+    "email": "prassamin@gmail.com",
+    "url": "https://pras.me"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "env",
+    "secrets",
+    "security",
+    "upstash",
+    "redis",
+    "dotenv",
+    "caching",
+    "serverless",
+    "edge",
+    "studio",
+    "redenv"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/redenv-labs/redenv-studio-plugin.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "chmod +x ./scripts/build && ./scripts/build",
+    "build:ui": "vite build src/ui",
+    "build:server": "tsup",
+    "dev": "vite dev src/ui"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.1.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "tsup": "^8.3.5",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.2.4"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@heroui/react": "^2.8.5",
+    "@heroui/theme": "^2.4.23",
+    "@hono/node-server": "^1.19.9",
+    "@hono/node-ws": "^1.3.0",
+    "@keybindy/react": "^1.1.12",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
+    "@redenv/client": "^1.0.7",
+    "@redenv/core": "^1.0.5",
+    "@tailwindcss/vite": "^4.1.17",
+    "@tanstack/react-query": "^5.90.12",
+    "@types/three": "^0.182.0",
+    "@upstash/redis": "^1.35.6",
+    "@xyflow/react": "^12.10.0",
+    "axios": "^1.13.2",
+    "boring-avatars": "^2.0.4",
+    "chalk": "^5.6.2",
+    "dotenv": "^17.2.3",
+    "framer-motion": "^12.23.25",
+    "hono": "^4.10.7",
+    "lucide-react": "^0.556.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.17",
+    "three": "^0.182.0",
+    "ws": "^8.19.0",
+    "zustand": "^5.0.9"
+  },
+  "trustedDependencies": [
+    "@heroui/shared-utils"
+  ]
+}

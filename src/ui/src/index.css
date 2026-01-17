@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@plugin './hero.ts';
+/* Note: You may need to change the path to fit your project structure */
+@source '../../../node_modules/@heroui/theme/dist/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-radius: var(--radius);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+}
+
+:root {
+  /* Light Mode - Clean White Theme */
+  --background: #ffffff;
+  --foreground: #09090b; /* Zinc-950 */
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+
+  /* Primary - Strong Black */
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+
+  /* Secondary - Subtle Gray */
+  --secondary: #f4f4f5; /* Zinc-100 */
+  --secondary-foreground: #18181b;
+
+  /* Muted - Background Elements */
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a; /* Zinc-500 */
+
+  /* Accent - Hover States */
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+
+  /* Destructive - Error States */
+  --destructive: #ef4444; /* Red-500 (Matches Dark Mode for consistency) */
+  --destructive-foreground: #fafafa;
+
+  /* Borders & Inputs */
+  --border: #e4e4e7; /* Zinc-200 */
+  --input: #e4e4e7;
+  --ring: #18181b;
+
+  --radius: 0.5rem;
+
+  /* Brand - Redenv Red */
+  --brand: #dc2626; /* Red-600 */
+  --brand-foreground: #ffffff;
+
+  --heroui-danger: 0 72.2% 50.6%;
+}
+
+.dark {
+  /* Dark Mode - Deep Data Vibe */
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #09090b;
+  --card-foreground: #fafafa;
+  --popover: #09090b;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #d4d4d8;
+  --brand: #ef4444; /* Red-500 */
+  --brand-foreground: #ffffff;
+
+  --heroui-danger: 0 84.2% 60.2%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+button,
+a {
+  @apply cursor-pointer rounded-md;
+}
+
+.react-flow__panel {
+  @apply bg-transparent!;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/25 rounded-full cursor-pointer;
+}
