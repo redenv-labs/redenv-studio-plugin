@@ -299,6 +299,9 @@ export default function DataBrowser() {
         onClose={onClose}
         secret={editingSecret}
         onSave={handleSaveSecret}
+        availableSecrets={
+          secretsData?.secrets ? Object.keys(secretsData.secrets) : []
+        }
       />
 
       <DeleteConfirmationModal

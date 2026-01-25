@@ -22,6 +22,7 @@ interface EditSecretDrawerProps {
   onClose: () => void;
   secret: { key: string; history: any[] } | null;
   onSave: (key: string, value: string) => Promise<void>;
+  availableSecrets?: string[];
 }
 
 export default function EditSecretDrawer({
@@ -29,6 +30,7 @@ export default function EditSecretDrawer({
   onClose,
   secret,
   onSave,
+  availableSecrets = [],
 }: EditSecretDrawerProps) {
   const [key, setKey] = useState("");
   const [value, setValue] = useState("");
@@ -36,7 +38,7 @@ export default function EditSecretDrawer({
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<string>("value");
   const [isTextareaFocused, setIsTextareaFocused] = useState(false);
-  const {selectedKey} = useStudioStore()
+  const { selectedKey } = useStudioStore();
 
   useEffect(() => {
     if (secret) {
@@ -146,7 +148,7 @@ export default function EditSecretDrawer({
                             Last modified:{" "}
                             {secret.history[0] &&
                               new Date(
-                                secret.history[0].createdAt
+                                secret.history[0].createdAt,
                               ).toLocaleString(undefined, {
                                 month: "short",
                                 day: "numeric",
@@ -248,6 +250,9 @@ export default function EditSecretDrawer({
                 onChange={setValue}
                 onFocus={() => setIsTextareaFocused(true)}
                 onBlur={() => setIsTextareaFocused(false)}
+                availableSecrets={availableSecrets.filter(
+                  (s) => s !== (secret ? secret.key : key),
+                )}
               />
             )}
 

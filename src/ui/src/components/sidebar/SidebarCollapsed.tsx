@@ -37,12 +37,12 @@ export function SidebarCollapsed({
   isMobile,
 }: SidebarCollapsedProps) {
   const { isSessionExpired } = useStudioStore();
-    const { theme, setTheme } = useTheme();
-  
-    const toggleTheme = () => {
-      setTheme(theme === "dark" ? "light" : "dark");
-    };
-  
+  const { theme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
     <div className="flex flex-col items-center py-2 gap-3 h-full justify-between">
       <div className="flex flex-col gap-3 items-center">
@@ -92,8 +92,8 @@ export function SidebarCollapsed({
             isSessionExpired
               ? "bg-warning animate-pulse"
               : isConnected
-              ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
-              : "bg-destructive/50"
+                ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                : "bg-destructive/50",
           )}
           title={
             isConnected

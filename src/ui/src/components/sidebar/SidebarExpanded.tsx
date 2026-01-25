@@ -101,16 +101,16 @@ export function SidebarExpanded({
                 isSessionExpired
                   ? "bg-warning animate-pulse"
                   : isConnected
-                  ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
-                  : "bg-destructive/50"
+                    ? "bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                    : "bg-destructive/50"
               }`}
             />
             <span className="text-xs font-medium text-muted-foreground truncate max-w-30">
               {isSessionExpired
                 ? "Session Expired"
                 : isConnected
-                ? "Connected"
-                : "Disconnected"}
+                  ? "Connected"
+                  : "Disconnected"}
             </span>
           </div>
 
@@ -138,7 +138,10 @@ export function SidebarExpanded({
                   <Settings size={16} />
                 </Button>
               </DropdownTrigger>
-              <DropdownMenu aria-label="Settings Actions" disabledKeys={["settings", "help"]}>
+              <DropdownMenu
+                aria-label="Settings Actions"
+                disabledKeys={["settings", "help"]}
+              >
                 <DropdownItem
                   key="theme"
                   startContent={
