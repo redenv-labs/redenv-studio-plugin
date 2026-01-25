@@ -1,6 +1,6 @@
 {
   "name": "@redenv/studio",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "The official visual management dashboard for Redenv. Manage encrypted secrets, environments, and access tokens with a modern web interface.",
   "type": "module",
   "private": false,
@@ -74,7 +74,7 @@
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.4.2",
     "@redenv/client": "^1.0.7",
-    "@redenv/core": "^1.0.5",
+    "@redenv/core": "^1.1.1",
     "@tailwindcss/vite": "^4.1.17",
     "@tanstack/react-query": "^5.90.12",
     "@types/three": "^0.182.0",

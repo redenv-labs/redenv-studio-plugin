@@ -13,7 +13,7 @@
         "@react-three/drei": "^10.7.7",
         "@react-three/fiber": "^9.4.2",
         "@redenv/client": "^1.0.7",
-        "@redenv/core": "^1.0.5",
+        "@redenv/core": "^1.1.1",
         "@tailwindcss/vite": "^4.1.17",
         "@tanstack/react-query": "^5.90.12",
         "@types/three": "^0.182.0",
@@ -32,7 +32,7 @@
         "tailwindcss": "^4.1.17",
         "three": "^0.182.0",
         "ws": "^8.19.0",
-        "zustand": "^5.0.9",
+        "zustand": "^5.0.9"
       },
       "devDependencies": {
         "@eslint/js": "^9.39.1",
@@ -552,7 +552,7 @@
 
     "@redenv/client": ["@redenv/client@1.0.7", "", { "dependencies": { "@epic-web/cachified": "^5.6.0", "@redenv/core": "1.0.4", "@upstash/redis": "^1.35.6", "lru-cache": "^11.2.2" } }, "sha512-QzgtY7//WWfFt+JbV3dtOQEaz3sOt8AenWsDYDdQYi0EARcFm3KTJgjKIgABLyC8k5hXtTlDtTZfyGymGAElEg=="],
 
-    "@redenv/core": ["@redenv/core@1.0.5", "", { "dependencies": { "@upstash/redis": "^1.35.6", "zod": "^4.1.13" } }, "sha512-pPwUiqafH1SITBlI0V4l+90W4iyNpo/jzQCl+SPo7ssx/zN6D0pqTzTKdimgvoQMDZl39vmJKuBEwJQOIMCzwQ=="],
+    "@redenv/core": ["@redenv/core@1.1.1", "", { "dependencies": { "@upstash/redis": "^1.35.6", "zod": "^4.1.13" } }, "sha512-CtiHysS18a1E93VMRW9EO5HKDlAwUDU0FxgauGKj8KcoXMGCeUfdpupG02sSfR7ZpjnCEIhv7Vp21NPDjaNEAQ=="],
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.0-beta.53", "", {}, "sha512-vENRlFU4YbrwVqNDZ7fLvy+JR1CRkyr01jhSiDpE1u6py3OMzQfztQU2jxykW3ALNxO4kSlqIDeYyD0Y9RcQeQ=="],
 

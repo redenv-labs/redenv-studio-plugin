@@ -11,6 +11,7 @@ import { SecretsTable } from "./data-browser/secrets-table";
 import { FloatingSearch } from "./data-browser/floating-search";
 import { BulkActions } from "./data-browser/bulk-actions";
 import DeleteConfirmationModal from "./data-browser/delete-confirmation-modal";
+import {expandSecrets} from "@redenv/core"
 
 export default function DataBrowser() {
   const queryClient = useQueryClient();
@@ -70,17 +71,35 @@ export default function DataBrowser() {
     ? (secretsError as any)?.response?.data?.error || "Failed to fetch data"
     : null;
 
+  const expandedSecrets = useMemo(() => {
+    if (!secretsData?.secrets) return {};
+    const raw: Record<string, string> = {};
+    Object.entries(secretsData.secrets).forEach(
+      ([key, history]: [string, any]) => {
+        if (Array.isArray(history) && history.length > 0) {
+          raw[key] = history[0].value;
+        }
+      },
+    );
+    return expandSecrets(raw);
+  }, [secretsData]);
+
   const filteredSecrets = useMemo(() => {
     if (!secretsData?.secrets) return [];
     return Object.entries(secretsData.secrets)
       .filter(([key]) => key.toLowerCase().includes(searchQuery.toLowerCase()))
-      .map(([key, history]) => ({
-        key,
-        value: (history as any[])[0]?.value,
-        updatedAt: (history as any[])[0]?.createdAt,
-        history: history as any[],
-      }));
-  }, [secretsData, searchQuery]);
+      .map(([key, history]) => {
+        const rawValue = (history as any[])[0]?.value;
+        const isReference = /\${[a-zA-Z0-9_]+}/.test(rawValue);
+        return {
+            key,
+            value: expandedSecrets[key] || rawValue,
+            updatedAt: (history as any[])[0]?.createdAt,
+            history: history as any[],
+            isReference,
+        };
+      });
+  }, [secretsData, searchQuery, expandedSecrets]);
 
   const toggleReveal = (key: string) => {
     const newRevealed = new Set(revealedKeys);

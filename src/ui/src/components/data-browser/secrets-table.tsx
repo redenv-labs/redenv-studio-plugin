@@ -1,4 +1,4 @@
-import { Button, Checkbox, Snippet, Spinner } from "@heroui/react";
+import { Button, Checkbox, Snippet, Spinner, Tooltip } from "@heroui/react";
 import {
   Eye,
   EyeOff,
@@ -7,6 +7,7 @@ import {
   ShieldAlert,
   Pen,
   Trash2,
+  Link2,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,6 +16,7 @@ interface Secret {
   value: string;
   updatedAt: string;
   history: any[];
+  isReference?: boolean;
 }
 
 interface SecretsTableProps {
@@ -161,7 +163,16 @@ export function SecretsTable({
                         />
                       </td>
                       <td className="px-6 py-3 font-mono text-sm font-medium text-foreground">
-                        {secret.key}
+                        <div className="flex items-center gap-2">
+                            {secret.key}
+                            {secret.isReference && (
+                                <Tooltip content="This secret references other values" delay={0} closeDelay={0}>
+                                    <div className="bg-yellow-500/10 text-yellow-500 p-1 rounded-md cursor-help border border-yellow-500/20">
+                                        <Link2 size={12} className="rotate-45" />
+                                    </div>
+                                </Tooltip>
+                            )}
+                        </div>
                       </td>
                       <td className="px-6 py-3 font-mono text-sm text-muted-foreground relative">
                         <div className="flex items-center gap-2">
